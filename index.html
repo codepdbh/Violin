@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Violin Barroco 3D</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar" aria-label="Cabecera">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <div>
+            <h1>Viol&iacute;n Barroco</h1>
+            <p>Instrumento 3D interactivo</p>
+          </div>
+        </div>
+        <div class="status-pill" id="status">Escena lista</div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage" aria-label="Escena 3D del violin">
+          <canvas id="violinCanvas"></canvas>
+          <div class="stage-actions" aria-label="Controles de vista">
+            <button class="tool-button" id="toggleRotate" type="button" aria-pressed="false">
+              Girar
+            </button>
+            <button class="tool-button" id="resetView" type="button">
+              Inicio
+            </button>
+          </div>
+          <div class="note-ribbon" id="noteRibbon">Sol</div>
+        </section>
+
+        <aside class="control-panel" aria-label="Panel del violin">
+          <section class="control-block">
+            <div class="block-heading">
+              <span class="ornament" aria-hidden="true"></span>
+              <h2>Cuerdas</h2>
+            </div>
+            <div class="string-grid" id="stringButtons">
+              <button class="string-button" type="button" data-string="G">
+                <span>Sol</span>
+                <small>G3</small>
+              </button>
+              <button class="string-button" type="button" data-string="D">
+                <span>Re</span>
+                <small>D4</small>
+              </button>
+              <button class="string-button" type="button" data-string="A">
+                <span>La</span>
+                <small>A4</small>
+              </button>
+              <button class="string-button" type="button" data-string="E">
+                <span>Mi</span>
+                <small>E5</small>
+              </button>
+            </div>
+          </section>
+
+          <section class="control-block">
+            <div class="block-heading">
+              <span class="ornament" aria-hidden="true"></span>
+              <h2>Sonido</h2>
+            </div>
+            <label class="range-row">
+              <span>Volumen</span>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="0.7" />
+            </label>
+            <label class="range-row">
+              <span>Resonancia</span>
+              <input id="resonance" type="range" min="0.65" max="2.8" step="0.05" value="1.35" />
+            </label>
+          </section>
+
+          <section class="control-block">
+            <div class="block-heading">
+              <span class="ornament" aria-hidden="true"></span>
+              <h2>Vista</h2>
+            </div>
+            <div class="view-grid">
+              <button class="view-button" type="button" data-view="front">Frente</button>
+              <button class="view-button" type="button" data-view="left">Lado</button>
+              <button class="view-button" type="button" data-view="top">Tapa</button>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
